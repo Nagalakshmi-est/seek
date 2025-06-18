@@ -141,7 +141,7 @@ const Services = () => {
 
             <Box
                 display="flex"
-                gap='30px'
+                gap='17px'
                 justifyContent="flex-start"
                 alignItems="center"
                 bg='white'

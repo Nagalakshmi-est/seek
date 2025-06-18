@@ -16,6 +16,9 @@ import CardCarousel from './assets/components/ContainerWraper/CardCarousel'
 import 'slick-carousel/slick/slick.css';
 import 'slick-carousel/slick/slick-theme.css';
 import PicCarousel from './assets/components/ContainerWraper/PicCarousel'
+import CustomDialog from './assets/components/ContainerWraper/CustomDialog'
+import 'react-phone-input-2/lib/style.css';
+
 
 const App = () => {
   return (
@@ -35,6 +38,7 @@ const App = () => {
         <Route path='/tabnavigation' element={< TabNavigation />} />
         <Route path='/cardcarousel' element={< CardCarousel />} />
         <Route path='/piccarousel' element={< PicCarousel />} />
+        <Route path='/dialog' element={< CustomDialog />} />
 
 
 

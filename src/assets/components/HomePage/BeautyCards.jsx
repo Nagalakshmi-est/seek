@@ -158,7 +158,7 @@ const BeautyCards = () => {
                     xl: "repeat(4, 1fr)"
                 }} gap="6" >
                     {data.map((dev) => (
-                        <Box maxW='350px' position="relative" overflow="hidden" borderWidth="1px" borderRadius='2xl' onClick={() => navigate('/spadetails')} >
+                        <Box maxW='350px' position="relative" overflow="hidden" borderWidth="1px" borderRadius='2xl' onClick={() => navigate('/spadetails')} cursor='pointer' >
 
 
                             {/* <Box position="relative" borderRadius="2xl" overflow="hidden" >

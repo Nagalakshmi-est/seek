@@ -3,8 +3,18 @@ import img from '../../Images/Day Spa.png'
 import {
     Image, Box, HStack, Text, VStack, InputGroup, Input, Button,
     Spacer,
-    Stack
+    Stack, RadioGroup
 } from '@chakra-ui/react'
+import { BsPlus } from "react-icons/bs";
+import { MdCurrencyRupee } from "react-icons/md";
+
+
+import {
+    CloseButton,
+    Dialog,
+    For,
+    Portal,
+} from "@chakra-ui/react"
 import girlBoyIcon from '../../Images/Girlboyicon.png'
 import menIcon from '../../Images/Men.png'
 import GirlIcon from '../../Images/Girlicon.png'
@@ -12,6 +22,7 @@ import { Accordion, Span } from "@chakra-ui/react"
 import { PiDotOutlineFill } from "react-icons/pi";
 import { LuSearch } from "react-icons/lu"
 import './Service.css'
+import CustomDialog from '../ContainerWraper/CustomDialog'
 
 
 const Images = [
@@ -22,6 +33,13 @@ const Images = [
     { id: 5, title: "Wellness Spa" },
     { id: 6, title: "Wellness Spa" },
 
+]
+const items = [
+    { value: "1", title: 'Basic', cost: '850' },
+    { value: "2", title: 'U cut', cost: '850' },
+    { value: "3", title: 'Straight cut', cost: '850' },
+    { value: "4", title: 'Layer cut', cost: '850' },
+    { value: "5", title: 'Change of style', cost: '850' },
 ]
 const ServiceDetails = () => {
     return (
@@ -133,7 +151,68 @@ const ServiceDetails = () => {
                                         <PiDotOutlineFill color="brown" />
                                         <Text as="span">Walkin</Text>
                                     </HStack>
-                                    <Button variant='outline' borderRadius='xl' color='white' w='100px' h='35px' background='linear-gradient(45deg, #5B4C2D, #C1A15F)}'    >Add</Button>                                    </HStack>
+
+                                    <For each={["center"]}>
+                                        {(placement) => (
+                                            <Dialog.Root
+                                                key={placement}
+                                                placement={placement}
+                                                motionPreset="slide-in-bottom"
+
+                                            >
+                                                <Dialog.Trigger asChild>
+                                                    <Button variant='outline' borderRadius='xl' color='white' w='100px' h='35px' background='linear-gradient(45deg, #5B4C2D, #C1A15F)}'    >Add   <BsPlus /></Button>
+
+                                                </Dialog.Trigger>
+                                                <Portal  >
+                                                    <Dialog.Backdrop />
+                                                    <Dialog.Positioner >
+                                                        <Dialog.Content h='350px' w='300px' borderRadius='xl'>
+                                                            <Dialog.Header>
+                                                                <Dialog.Title>Hair Cut</Dialog.Title>
+                                                            </Dialog.Header>
+                                                            <Dialog.Body>
+
+                                                                <Text color='rgba(100, 116, 139, 1)'>Choose any one service</Text>
+
+                                                                <RadioGroup.Root defaultValue="0" size='sm'>
+                                                                    <VStack gap="2" align='stretch' mt='15px'>
+                                                                        {items.map((item) => (<>
+                                                                            <HStack justify="space-between" >
+                                                                                <Text fontWeight='bold'> {item.title}</Text>
+                                                                                <Spacer />
+                                                                                <HStack>
+                                                                                    <MdCurrencyRupee color='rgba(100, 116, 139, 1)' />
+
+                                                                                    <Text color='rgba(100, 116, 139, 1)' ml='-10px'> {item.cost}</Text>
+
+                                                                                </HStack>
+                                                                                <RadioGroup.Item key={item.value} value={item.value}>
+                                                                                    <RadioGroup.ItemHiddenInput />
+                                                                                    <RadioGroup.ItemIndicator _checked={{ bg: 'linear-gradient(90deg, rgba(91,76,45,1) 0%, rgba(193,161,95,1) 100%)' }} />
+                                                                                    <RadioGroup.ItemText>{item.label}</RadioGroup.ItemText>
+                                                                                </RadioGroup.Item>
+                                                                            </HStack>
+                                                                        </>))}
+                                                                        <Button mt='40px' borderRadius='xl' w='210px' background="linear-gradient(90deg, rgba(91,76,45,1) 0%, rgba(193,161,95,1) 100%)" alignSelf="center"> Submit</Button>
+                                                                    </VStack>
+                                                                </RadioGroup.Root>
+
+                                                            </Dialog.Body>
+
+                                                            <Dialog.CloseTrigger asChild>
+                                                                <CloseButton size="sm" mt='10px' bg='gray.100' boxSize='30px' borderRadius='sm' />
+                                                            </Dialog.CloseTrigger>
+                                                        </Dialog.Content>
+                                                    </Dialog.Positioner>
+                                                </Portal>
+                                            </Dialog.Root>
+                                        )}
+                                    </For>
+
+
+
+                                </HStack>
 
                                 <Box borderBottom="1px solid  #d3d3d3" width="100%" my={4} />
                                 <HStack w="100%" justifyContent="space-between" alignItems="center">
@@ -154,7 +233,11 @@ const ServiceDetails = () => {
                                         <PiDotOutlineFill color="brown" />
                                         <Text as="span">Walkin</Text>
                                     </HStack>
-                                    <Button variant='outline' borderRadius='xl' color='white' w='100px' h='35px' background='linear-gradient(45deg, #5B4C2D, #C1A15F)}'    >Add</Button>                                    </HStack>
+                                    <Button variant='outline' borderRadius='xl' color='white' w='100px' h='35px' background='linear-gradient(45deg, #5B4C2D, #C1A15F)}'    >Add</Button>
+
+
+
+                                </HStack>
 
 
                             </VStack>

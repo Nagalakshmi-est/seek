@@ -1,4 +1,3 @@
-import React from 'react';
 import {
     Box,
     Flex,
@@ -34,10 +33,10 @@ import Navbar from '../Navbar';
 import { useNavigate } from 'react-router-dom';
 import ContainerWrapper from '../ContainerWraper/ContainerWraper';
 import ImageCarousel from '../ContainerWraper/ImageCarousel';
-import slide1 from "../../Images/Banner.png";
-import slide2 from "../../Images/Group.png";
-import slide3 from "../../Images/Group.png";
-const images = [slide1, slide2, slide3];
+// import slide1 from "../../Images/Banner.png";
+// import slide2 from "../../Images/Group.png";
+// import slide3 from "../../Images/Group.png";
+// const images = [slide1, slide2, slide3];
 
 const HomePage = () => {
 
@@ -56,7 +55,7 @@ const HomePage = () => {
                     {/* <InputGroup startElement={<GrLocation color="#8B4513" />} >
                         <Input placeholder="1208,Spline Arcade,flat no1..." borderRadius='lg' w='250px' background='gray.100' _placeholder={{ color: "#8B4513" }} />
                     </InputGroup> */}
-                    <Box position="relative" maxW="300px" mx="auto">
+                    <Box position="relative" maxW="300px" mx="auto" >
                         {/* Input */}
                         <Input
                             placeholder="1208,Spline Arcade,flat no1..." pl="35px"
@@ -73,7 +72,7 @@ const HomePage = () => {
                             <IoCaretDownOutline color="#8B4513" />
                         </Box>
                     </Box>
-                    <InputGroup startElement={<LuSearch />} w={{ base: '200px', md: '300px', lg: '900px' }}>
+                    <InputGroup startElement={<LuSearch />} w={{ base: '250px', md: '300px', lg: '900px' }}>
                         <Input placeholder="Search Services..." borderRadius='lg' background='white' />
                     </InputGroup>
 
@@ -92,26 +91,39 @@ const HomePage = () => {
 
 
             <Box w="100%" mx="auto" mt="60px"  >
-                <HStack gap='80px' flexDir={{ base: 'column', md: 'row' }}>
-                    <Card.Root width={{ base: '300px', md: '360px', lg: "360px" }} height={{ base: '170px', md: '210px', lg: "170px" }} borderRadius="4xl" onClick={() => navigate('/services')} bg='white' color='black'>
-                        <Card.Body gap="5px">
-                            <Stack
-                                direction={{ base: 'row', md: 'column', lg: 'row' }}
-                                spacing="10px"
-                                align="center"
-                                justify="center"
-                                height="100%"
-                            >
-                                <Image src={combo} alt="Combo" maxH='120px' />
-                                <Spacer />
+                {/* <HStack gap={{ base: '2', md: '8', lg: '80px' }} flexDir={{ base: 'row', md: 'row', lg: 'row' }}> */}
 
-                                <Text fontWeight={500} ml='10px' mr='40px' fontSize='35px'  >Salon</Text>
-                            </Stack>
-                        </Card.Body>
-                    </Card.Root>
+                {/* {[
+                        { img: combo, label: "Salon" },
+                        { img: towl, label: "SPA" },
+                        { img: beauty, label: "Clinic" },
+                    ].map(({ img, label }) => (
+                        <Card.Root
+                            width={{ base: '130px', md: '360px', lg: "360px" }}
+                            height={{ base: '122px', md: '210px', lg: "170px" }}
+                            borderRadius={{ base: 'xl', md: '4xl', lg: "4xl" }}
 
+                            onClick={() => navigate('/services')} bg='white' color='black'>
+                            <Card.Body gap="5px">
+                                <Stack
+                                    direction={{ base: 'column', md: 'column', lg: 'row' }}
+                                    spacing="10px"
+                                    align="center"
+                                    justify="center"
+                                    height="100%"
+                                    flexDir={{ base: 'column', md: 'column', lg: 'row' }}
+                                >
+                                    <Image src={img} alt={label} maxH='120px' />
+                                    <Spacer />
 
-                    <Card.Root width={{ base: '300px', md: '360px', lg: "360px" }} height={{ base: '170px', md: '210px', lg: "170px" }} borderRadius="4xl" onClick={() => navigate('/services')} bg='white' color='black'>
+                                    <Text fontWeight={500} ml='10px' mr='40px' fontSize={{ base: '20px', md: '35px', lg: '35px' }} >Salon</Text>
+                                </Stack>
+                            </Card.Body>
+                        </Card.Root>
+
+                    ))} */}
+
+                {/* <Card.Root width={{ base: '300px', md: '360px', lg: "360px" }} height={{ base: '170px', md: '210px', lg: "170px" }} borderRadius="4xl" onClick={() => navigate('/services')} bg='white' color='black'>
                         <Card.Body gap="5px">
                             <Stack
                                 direction={{ base: 'row', md: 'column', lg: 'row' }}
@@ -144,14 +156,53 @@ const HomePage = () => {
 
                             </Stack>
                         </Card.Body>
-                    </Card.Root>
+                    </Card.Root> */}
+                {/* </HStack> */}
+                <HStack justify="center" gap={{ base: '2', md: '8', lg: '80px' }} flexDir={{ base: 'row', md: 'row', lg: 'row' }} cursor='pointer' >
+                    {[
+                        { img: combo, label: "Salon" },
+                        { img: towl, label: "SPA" },
+                        { img: beauty, label: "Clinic" },
+                    ].map(({ img, label }) => (
+                        <Card.Root
+                            key={label}
+                            w={{ base: "130px", md: "400px", lg: '360px', }}
+                            h={{ base: "122px", md: "210px", lg: '170px', }}
+                            borderRadius={{ base: 'xl', md: '4xl', lg: "4xl" }}
+                            onClick={() => navigate("/services")}
+                        >
+                            <Card.Body gap='5px' >
+                                <Flex
+                                    direction={{ base: "column", md: "row", lg: 'row' }}
+                                    align="center"
+                                    h="100%"
+                                    justify='flex-start'
+                                    height="100%"
+                                    // spacing={{ base: 2, md: 4, lg: '20px' }}
+                                    gap={{ base: 2, md: 4, lg: '20px', xl: '70px' }}
+                                    flexDir={{ base: 'column', md: 'column', lg: 'row' }}
+                                    bg='white' color='black'
+                                >
+                                    <Image src={img} alt={label} maxH="100px" />
+                                    {/* <Spacer /> */}
+                                    <Text fontSize={{ base: "20px", md: "35px" }} fontWeight="500">
+
+                                        {label}
+                                    </Text>
+                                </Flex>
+                            </Card.Body>
+                        </Card.Root>
+                    ))}
                 </HStack>
+
             </Box>
 
-            <Box mt={10}>
-                {/* <Image src={group} alt="Group" w="100%" objectFit="cover" borderRadius="xl" /> */}
+            {/* <Box mt={10}>
                 <ImageCarousel images={images} />
-            </Box>
+
+
+            </Box> */}
+            <ImageCarousel />
             <HStack w="100%" mx="auto" mt='30px' mb='20px'>
                 <Text fontSize='30px' fontWeight='bold'>Featured</Text>
                 <Spacer />
