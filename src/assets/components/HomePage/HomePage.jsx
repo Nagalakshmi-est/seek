@@ -31,6 +31,7 @@ import { IoCaretDownOutline } from "react-icons/io5";
 
 import Navbar from '../Navbar';
 import { useNavigate } from 'react-router-dom';
+
 import ContainerWrapper from '../ContainerWraper/ContainerWraper';
 import ImageCarousel from '../ContainerWraper/ImageCarousel';
 // import slide1 from "../../Images/Banner.png";

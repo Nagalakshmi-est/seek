@@ -18,6 +18,8 @@ import 'slick-carousel/slick/slick-theme.css';
 import PicCarousel from './assets/components/ContainerWraper/PicCarousel'
 import CustomDialog from './assets/components/ContainerWraper/CustomDialog'
 import 'react-phone-input-2/lib/style.css';
+import ServiceOrders from './assets/components/ServiceTabs/ServiceOrders'
+import Calander from './assets/components/ServiceTabs/Calander'
 
 
 const App = () => {
@@ -39,6 +41,8 @@ const App = () => {
         <Route path='/cardcarousel' element={< CardCarousel />} />
         <Route path='/piccarousel' element={< PicCarousel />} />
         <Route path='/dialog' element={< CustomDialog />} />
+        <Route path='/serviceorders' element={< ServiceOrders />} />
+        <Route path='/calender' element={< Calander />} />
 
 
 

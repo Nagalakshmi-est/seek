@@ -1,0 +1,27 @@
+.btn-gradient-1 {
+    padding: 10px 20px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #64748B;
+    /* Default gray text */
+    border: 1px solid #CBD5E0;
+    /* Default gray border */
+    border-radius: 10px !important;
+    background-color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-gradient-1:hover {
+    /* Gradient text */
+    border-radius: 10px !important;
+
+    background: linear-gradient(to right, #5B4C2D, #C1A15F);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    /* Gradient border */
+    border: 1px solid transparent;
+    border-image: linear-gradient(to right, #5B4C2D, #C1A15F);
+    border-image-slice: 1;
+}

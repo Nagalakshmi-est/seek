@@ -8,6 +8,7 @@ import {
 import { BsPlus } from "react-icons/bs";
 import { MdCurrencyRupee } from "react-icons/md";
 
+import { useNavigate } from 'react-router-dom';
 
 import {
     CloseButton,
@@ -42,6 +43,8 @@ const items = [
     { value: "5", title: 'Change of style', cost: '850' },
 ]
 const ServiceDetails = () => {
+    const navigate = useNavigate()
+
     return (
         <div>
             <Box
@@ -194,7 +197,8 @@ const ServiceDetails = () => {
                                                                                 </RadioGroup.Item>
                                                                             </HStack>
                                                                         </>))}
-                                                                        <Button mt='40px' borderRadius='xl' w='210px' background="linear-gradient(90deg, rgba(91,76,45,1) 0%, rgba(193,161,95,1) 100%)" alignSelf="center"> Submit</Button>
+                                                                        <Button mt='40px' borderRadius='xl' w='210px' background="linear-gradient(90deg, rgba(91,76,45,1) 0%, rgba(193,161,95,1) 100%)" alignSelf="center" onClick={() => navigate("/serviceorders")}
+                                                                        > Submit</Button>
                                                                     </VStack>
                                                                 </RadioGroup.Root>
 

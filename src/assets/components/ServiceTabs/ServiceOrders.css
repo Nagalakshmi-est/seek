@@ -1,0 +1,21 @@
+.gradient-text {
+    background: linear-gradient(50deg, rgba(91, 76, 45, 1), rgba(193, 161, 95, 1));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.dot {
+
+    background: "linear-gradient(to right, #5B4C2D, #C1A15F)";
+
+    -webkit-background-clip: 'text';
+
+
+    /* WebkitBackgroundClip: "text"; */
+    /* WebkitTextFillColor: "transparent", */
+    /* display: "inline-block", */
+    /* WebkitTextFillColor: "transparent", */
+
+
+    -webkit-text-fill-color: "transparent";
+}
