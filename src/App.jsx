@@ -20,6 +20,7 @@ import CustomDialog from './assets/components/ContainerWraper/CustomDialog'
 import 'react-phone-input-2/lib/style.css';
 import ServiceOrders from './assets/components/ServiceTabs/ServiceOrders'
 import Calander from './assets/components/ServiceTabs/Calander'
+import PrescriptionPage from './pages/PrescriptionPage'
 
 
 const App = () => {
@@ -27,6 +28,7 @@ const App = () => {
     <BrowserRouter>
       <Routes>
         <Route path='/' element={<HomePage />} />
+        <Route path='/prescription' element={<PrescriptionPage />} />
         <Route path='/services' element={< Services />} />
         <Route path='/spadetails' element={< SpaDetails />} />
         <Route path='/servicedetails' element={< ServiceDetails />} />
@@ -43,6 +45,7 @@ const App = () => {
         <Route path='/dialog' element={< CustomDialog />} />
         <Route path='/serviceorders' element={< ServiceOrders />} />
         <Route path='/calender' element={< Calander />} />
+        
 
 
 

@@ -1,0 +1,16 @@
+@import "tailwindcss";
+
+/* App baseline */
+:root { color-scheme: light; }
+
+/* Print-friendly defaults */
+@page { size: A4; margin: 16mm; }
+
+.print-hidden { @apply hidden print:block; }
+.screen-only { @apply block print:hidden; }
+
+/* Make sure background is white on print */
+@media print {
+  html, body { background: white !important; }
+}
+
